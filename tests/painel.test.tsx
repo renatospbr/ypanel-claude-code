@@ -3,7 +3,7 @@ import type { On } from 'claude-code'
 
 const PASTA = 'C:\\Projetos\\Loja\\relatorios_execucoes'
 const PANE = {
-  plugin: 'ypanel-mod-view-monitor',
+  plugin: 'ypanel-claude-code',
   component: 'Pane',
   requestId: 'relatorios',
   props: { title: 'Relatórios', isFocused: false, bodyColumns: 50, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },

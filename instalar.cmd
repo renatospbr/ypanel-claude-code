@@ -9,7 +9,7 @@ if errorlevel 1 (
 set "PASTA=%~dp0"
 echo Instalando o YPanel a partir de %PASTA%
 call claude plugin marketplace add "%PASTA:~0,-1%"
-call claude plugin install ypanel-mod-view-monitor@ypanel
+call claude plugin install ypanel-claude-code@ypanel
 if errorlevel 1 (
   echo A instalação falhou. Leia a mensagem acima.
   pause

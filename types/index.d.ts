@@ -78,7 +78,7 @@ export type Aberto = { pasta: string; nome: string } | null
 
 declare module 'claude-code' {
   interface PluginState {
-    'ypanel-mod-view-monitor': {
+    'ypanel-claude-code': {
       painel: Shaped<Painel>
       sessoes: Shaped<Sessao[] | null>
       vistos: Shaped<Record<string, number>>

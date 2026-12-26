@@ -1,4 +1,4 @@
-# YPanel Mod View Monitor
+# YPanel para Claude Code
 
 Painel para o Claude Code que mostra, ao lado da conversa, os prompts que esperam a sua decisão, o que está em execução, os relatórios prontos e o que falta conferir.
 
@@ -33,7 +33,7 @@ O painel aparece na área de código do aplicativo do Claude, no VS Code e no te
 No Claude Code, digite:
 
 ```
-/plugin install ypanel-mod-view-monitor --marketplace renatospbr/ypanel-mod-view-monitor
+/plugin install ypanel-claude-code --marketplace renatospbr/ypanel-claude-code
 ```
 
 Responda `y` para adicionar a origem e escolha a instalação para o usuário.
@@ -41,7 +41,7 @@ Responda `y` para adicionar a origem e escolha a instalação para o usuário.
 ### Pelo aplicativo do Claude
 
 1. Clique em **+**, ao lado da caixa de mensagem, e depois em **Plugins**.
-2. Escolha **Add marketplace** e informe `renatospbr/ypanel-mod-view-monitor`.
+2. Escolha **Add marketplace** e informe `renatospbr/ypanel-claude-code`.
 3. Escolha **Add plugin**.
 
 ### Pelo arquivo .zip
@@ -144,7 +144,7 @@ Cada pasta logo abaixo de `raiz` passa a ser um projeto.
 ## Desinstalar
 
 ```
-claude plugin uninstall ypanel-mod-view-monitor@ypanel
+claude plugin uninstall ypanel-claude-code@ypanel
 ```
 
 Os relatórios do projeto não são apagados.

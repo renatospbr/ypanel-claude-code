@@ -1,6 +1,6 @@
 {
-  "name": "ypanel-mod-view-monitor",
-  "displayName": "YPanel Mod View Monitor",
+  "name": "ypanel-claude-code",
+  "displayName": "YPanel para Claude Code",
   "version": "0.17.0",
   "description": "Painel ao lado do chat: prompts esperando a sua decisão, execução em fila, relatórios, conferência e avisos por voz (Windows, em português)",
   "types": "./types/index.d.ts",

@@ -99,7 +99,7 @@ def sessoes(projeto=None):
 
 
 def preferencias():
-    achados = sorted(LOJA.glob("ypanel-mod-view-monitor_*.json"), key=lambda f: -f.stat().st_mtime)
+    achados = sorted(LOJA.glob("ypanel-claude-code_*.json"), key=lambda f: -f.stat().st_mtime)
     return ler_json(achados[0]) if achados else {}
 
 

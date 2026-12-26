@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "ypanel-mod-view-monitor",
+      "name": "ypanel-claude-code",
       "source": "./"
     }
   ]
