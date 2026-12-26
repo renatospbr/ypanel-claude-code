@@ -2,7 +2,7 @@
 
 Painel para o Claude Code que mostra, ao lado da conversa, os prompts que esperam a sua decisão, o que está em execução, os relatórios prontos e o que falta conferir.
 
-*English: a side panel for Claude Code on Windows that lists prompt files waiting for your approval, runs them one by one or in a queue, and tracks each execution report until it is reviewed. The interface is in Brazilian Portuguese.*
+*English: a side panel for Claude Code on Windows that lists prompt files waiting for your approval, runs them one by one or in a queue, and tracks each execution report until it is reviewed. You can also ask Claude Duet for a status summary. The interface is in Brazilian Portuguese.*
 
 ![YPanel com três prompts esperando decisão](video/telas/lote.png)
 
@@ -111,6 +111,41 @@ $env:YPANEL_RAIZ = "C:\MeusProjetos"; python secretario.py
 
 Mostra o resumo de todos os projetos dessa pasta. Acrescente o nome de um projeto ou uma versão, como `v2`, para ver os detalhes.
 
+### Perguntar ao Claude Duet
+
+O [Claude Duet](https://claude.com/product/claude-duet) pode ser o seu porta-voz: você pergunta "o que falta conferir?" por texto ou mensagem de voz, até pelo celular, e ele responde com os dados do YPanel.
+
+O Duet não lê os arquivos do seu computador. Ele envia a pergunta a uma conversa do Claude Code, que roda a consulta acima e devolve a resposta.
+
+**Você precisa de:**
+
+- Um plano com o Duet (Pro, Max, Ultra ou Team) em um [país atendido](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet).
+- Python 3.10 ou mais novo.
+- O computador ligado e uma conversa do Claude Code aberta. Dê um nome a ela, como "Painel de relatórios".
+
+**Para configurar,** troque os dois caminhos e o nome da conversa, e cole no Duet:
+
+```text
+Você é o porta-voz dos meus projetos. Você não lê os arquivos do meu computador, então consulte a conversa do Claude Code "Painel de relatórios".
+
+Quando eu perguntar sobre os projetos, envie a ela:
+"Consulta do YPanel, só leitura. No PowerShell, rode:
+$env:YPANEL_RAIZ = 'C:\MeusProjetos'; python -B 'C:\ypanel-claude-code\secretario.py' ARGUMENTO
+Responda com a saída completa, sem alterar nada."
+
+No lugar de ARGUMENTO, use:
+- nada, para o resumo de todos os projetos
+- o nome de um projeto, para os detalhes dele
+- uma versão, como v2, para o resultado e as ressalvas dela
+
+Se eu perguntar como o YPanel funciona, peça a ela para ler o README.md da mesma pasta.
+Você só consulta e informa: nunca mande executar, aprovar nem publicar em meu nome.
+Se ela não responder, diga isso claramente, sem supor.
+Faça um teste agora.
+```
+
+O Duet pode pedir a sua autorização antes de falar com a conversa. A resposta é do momento da consulta: para acompanhar ao vivo, use o painel.
+
 ## Segurança e privacidade
 
 - O painel não usa a internet e não altera relatórios nem prompts.
@@ -119,6 +154,7 @@ Mostra o resumo de todos os projetos dessa pasta. Acrescente o nome de um projet
 - O pedido enviado à conversa leva o caminho do prompt e o código SHA-256. Se o arquivo mudar depois da aprovação, o envio é bloqueado.
 - Senhas e chaves em formatos conhecidos aparecem como `[removido]`. Não conte só com isso: evite segredos nos relatórios.
 - As permissões do Claude Code continuam valendo.
+- Se você usar o Claude Duet, os resumos da consulta passam pela sua conta da Anthropic.
 - **Cuidado com o modo automático:** quem consegue gravar na pasta `prompts` consegue iniciar uma execução.
 
 ## Configuração opcional
@@ -153,6 +189,8 @@ Os relatórios do projeto não são apagados.
 
 `claude plugin test .` roda os 140 testes, e `claude plugin validate .` confere o pacote.
 
-## Licença
+## Licença e autoria
+
+Projeto independente, sem vínculo com a Anthropic. Claude, Claude Code e Claude Duet são produtos dela.
 
 [MIT](LICENSE): uso, cópia e alteração livres, mantendo o aviso de autoria.

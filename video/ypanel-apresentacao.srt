@@ -367,29 +367,57 @@ Um comando mostra, em poucas linhas, o que rodou, o que falta conferir e as
 ressalvas de cada projeto.
 
 93
-00:06:18,368 --> 00:06:21,137
-Se o painel não aparecer, digite de novo /YPanel.
+00:06:18,368 --> 00:06:23,857
+Você também pode perguntar ao Claude Duet, o assistente da Anthropic.
 
 94
-00:06:21,177 --> 00:06:28,457
-Se ele não achar os relatórios, confira se a conversa foi aberta na pasta do
+00:06:23,897 --> 00:06:26,343
+Ele não lê os arquivos do seu computador.
 
 95
-00:06:28,497 --> 00:06:29,227
-projeto.
+00:06:26,383 --> 00:06:31,471
+Por isso, envia a pergunta a uma conversa do Claude Code, que faz a consulta e
 
 96
-00:06:29,267 --> 00:06:33,661
-Se um prompt ficar inválido, compare a primeira linha com a última.
+00:06:31,511 --> 00:06:32,721
+devolve a resposta.
 
 97
-00:06:35,001 --> 00:06:42,356
-Resumindo: instale, prepare o projeto, abra o painel e execute o prompt de exemplo.
+00:06:32,761 --> 00:06:37,636
+Assim, você fica em dia a qualquer momento, até pelo celular.
 
 98
-00:06:42,396 --> 00:06:46,912
-As instruções completas estão no arquivo leia-me do repositório.
+00:06:37,676 --> 00:06:41,544
+O computador precisa estar ligado, com a conversa aberta.
 
 99
-00:06:46,952 --> 00:06:49,228
+00:06:41,584 --> 00:06:44,061
+O texto para configurar está no leia-me.
+
+100
+00:06:45,401 --> 00:06:48,170
+Se o painel não aparecer, digite de novo /YPanel.
+
+101
+00:06:48,210 --> 00:06:55,490
+Se ele não achar os relatórios, confira se a conversa foi aberta na pasta do
+
+102
+00:06:55,530 --> 00:06:56,260
+projeto.
+
+103
+00:06:56,300 --> 00:07:00,695
+Se um prompt ficar inválido, compare a primeira linha com a última.
+
+104
+00:07:02,035 --> 00:07:09,389
+Resumindo: instale, prepare o projeto, abra o painel e execute o prompt de exemplo.
+
+105
+00:07:09,429 --> 00:07:13,945
+As instruções completas estão no arquivo leia-me do repositório.
+
+106
+00:07:13,985 --> 00:07:16,261
 Obrigado por assistir, e bom trabalho!

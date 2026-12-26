@@ -22,5 +22,6 @@
 05:29 Modo automático
 05:51 O que o painel não faz
 06:05 Consulta em texto
-06:17 Se algo não funcionar
-06:34 Pronto para usar
+06:17 Pergunte ao Claude Duet
+06:44 Se algo não funcionar
+07:01 Pronto para usar
