@@ -1,0 +1,13 @@
+{
+  "name": "ypanel",
+  "description": "YPanel: painel de prompts e relatórios para o Claude Code",
+  "owner": {
+    "name": "renatospbr"
+  },
+  "plugins": [
+    {
+      "name": "ypanel-mod-view-monitor",
+      "source": "./"
+    }
+  ]
+}

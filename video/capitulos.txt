@@ -1,0 +1,26 @@
+00:00 YPanel para o Claude Code
+00:15 Muitos prompts, pouca visão
+00:33 O ciclo em quatro passos
+00:49 Tudo ao lado da conversa
+01:04 O que você precisa
+01:15 1 · Pelo terminal
+01:31 2 · Pelo aplicativo do Claude
+01:51 3 · Pelo arquivo compactado
+02:03 Prepare o seu projeto
+02:19 Abra o painel
+02:31 Como escrever um prompt
+02:53 Decida o que executar
+03:09 Segurança no envio
+03:23 Vários prompts de uma vez
+03:40 Acompanhe a execução
+03:58 Leia os relatórios
+04:16 Confira o resultado
+04:33 Três resultados possíveis
+04:47 Encontre qualquer versão
+05:00 Avisos por voz
+05:15 Ajuste do seu jeito
+05:29 Modo automático
+05:51 O que o painel não faz
+06:05 Consulta em texto
+06:17 Se algo não funcionar
+06:34 Pronto para usar
