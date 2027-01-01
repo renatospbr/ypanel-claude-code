@@ -24,21 +24,21 @@ When you work with many prompts, it is easy to lose track of what already ran an
 
 ## Videos
 
-Every feature explained on the panel's real screen. They also open from the flashlight at the top of the panel.
+Every feature explained on the panel's real screen. A click downloads the video. Once the panel is installed, they open from the flashlight at the top.
 
-<p align="center"><a href="videos/en/completo.mp4"><img src="docs/img/video-en.png" alt="Full guide" width="80%"></a></p>
+<p align="center"><a href="https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/completo.mp4"><img src="docs/img/previa-en.webp" alt="Full guide" width="100%"></a></p>
 
 | Video | What it shows | Length |
 |---|---|---|
-| 🎬 **[Full guide](videos/en/completo.mp4)** | Everything in one video, with chapters | 7:52 |
-| ▶️ **[Get started](videos/en/comecar.mp4)** | From request to reviewed result | 0:49 |
-| ▶️ **[Main screen](videos/en/tela-principal.mp4)** | Every part of the screen | 2:12 |
-| ▶️ **[Run](videos/en/bloco-execucao.mp4)** | Automatic mode, queue, lock and git | 1:18 |
-| ▶️ **[Review](videos/en/bloco-leitura.mp4)** | Who reviews the reports | 0:49 |
-| ▶️ **[Relay mode](videos/en/bloco-revezamento.mp4)** | One program and model per step | 0:53 |
-| ▶️ **[Audio](videos/en/bloco-audio.mp4)** | Voice, pace and repeat | 0:46 |
-| ▶️ **[Alerts and display](videos/en/bloco-avisos-e-tela.mp4)** | Alerts, animations and layout | 0:41 |
-| ▶️ **[Backup](videos/en/bloco-backup.mp4)** | Device in use and how to switch | 0:36 |
+| 🎬 **[Full guide](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/completo.mp4)** | Everything in one video, with chapters | 7:52 |
+| ▶️ **[Get started](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/comecar.mp4)** | From request to reviewed result | 0:49 |
+| ▶️ **[Main screen](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/tela-principal.mp4)** | Every part of the screen | 2:12 |
+| ▶️ **[Run](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/bloco-execucao.mp4)** | Automatic mode, queue, lock and git | 1:18 |
+| ▶️ **[Review](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/bloco-leitura.mp4)** | Who reviews the reports | 0:49 |
+| ▶️ **[Relay mode](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/bloco-revezamento.mp4)** | One program and model per step | 0:53 |
+| ▶️ **[Audio](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/bloco-audio.mp4)** | Voice, pace and repeat | 0:46 |
+| ▶️ **[Alerts and display](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/bloco-avisos-e-tela.mp4)** | Alerts, animations and layout | 0:41 |
+| ▶️ **[Backup](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/en/bloco-backup.mp4)** | Device in use and how to switch | 0:36 |
 
 ## Requirements
 

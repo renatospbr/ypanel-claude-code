@@ -24,21 +24,21 @@ Quem trabalha com muitos prompts perde a conta do que já rodou e do que ningué
 
 ## Vídeos
 
-Cada função explicada com a tela real do painel. Também abrem pela lanterna no topo do painel.
+Cada função explicada com a tela real do painel. O clique baixa o vídeo. Com o painel instalado, eles abrem pela lanterna no topo.
 
-<p align="center"><a href="videos/pt/completo.mp4"><img src="docs/img/video-pt.png" alt="Vídeo completo" width="80%"></a></p>
+<p align="center"><a href="https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/completo.mp4"><img src="docs/img/previa-pt.webp" alt="Vídeo completo" width="100%"></a></p>
 
 | Vídeo | O que mostra | Duração |
 |---|---|---|
-| 🎬 **[Vídeo completo](videos/pt/completo.mp4)** | Tudo em um só vídeo, com capítulos | 8:11 |
-| ▶️ **[Começar](videos/pt/comecar.mp4)** | Do pedido ao resultado conferido | 0:50 |
-| ▶️ **[Tela principal](videos/pt/tela-principal.mp4)** | Cada parte da tela | 2:15 |
-| ▶️ **[Execução](videos/pt/bloco-execucao.mp4)** | Automático, fila, trava e git | 1:23 |
-| ▶️ **[Leitura](videos/pt/bloco-leitura.mp4)** | Quem confere os relatórios | 0:52 |
-| ▶️ **[Modo Revezamento](videos/pt/bloco-revezamento.mp4)** | Um programa e um modelo por etapa | 0:54 |
-| ▶️ **[Áudio](videos/pt/bloco-audio.mp4)** | Voz, ritmo e repetição | 0:46 |
-| ▶️ **[Avisos e tela](videos/pt/bloco-avisos-e-tela.mp4)** | Avisos, animações e layout | 0:46 |
-| ▶️ **[Backup](videos/pt/bloco-backup.mp4)** | Dispositivo em uso e troca | 0:36 |
+| 🎬 **[Vídeo completo](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/completo.mp4)** | Tudo em um só vídeo, com capítulos | 8:11 |
+| ▶️ **[Começar](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/comecar.mp4)** | Do pedido ao resultado conferido | 0:50 |
+| ▶️ **[Tela principal](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/tela-principal.mp4)** | Cada parte da tela | 2:15 |
+| ▶️ **[Execução](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/bloco-execucao.mp4)** | Automático, fila, trava e git | 1:23 |
+| ▶️ **[Leitura](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/bloco-leitura.mp4)** | Quem confere os relatórios | 0:52 |
+| ▶️ **[Modo Revezamento](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/bloco-revezamento.mp4)** | Um programa e um modelo por etapa | 0:54 |
+| ▶️ **[Áudio](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/bloco-audio.mp4)** | Voz, ritmo e repetição | 0:46 |
+| ▶️ **[Avisos e tela](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/bloco-avisos-e-tela.mp4)** | Avisos, animações e layout | 0:46 |
+| ▶️ **[Backup](https://github.com/renatospbr/ypanel-claude-code/raw/main/videos/pt/bloco-backup.mp4)** | Dispositivo em uso e troca | 0:36 |
 
 ## Requisitos
 
