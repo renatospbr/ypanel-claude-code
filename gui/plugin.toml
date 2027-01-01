@@ -1,0 +1,17 @@
+id = "ypanel"
+name = "YPanel"
+version = "0.64.0"
+contract = "1.22"
+entry = "init.js"
+description = "YPanel: relatórios de execução do projeto e execução dos prompts que você confirmar"
+capabilities = ["server-rpc"]
+os = ["windows"]
+
+[[stores]]
+name = "vistos"
+
+[[stores]]
+name = "voz"
+
+[[stores]]
+name = "opcoes"

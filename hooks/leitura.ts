@@ -2,7 +2,8 @@ import type { EngineInterface } from 'claude-code'
 
 import type { Ciclo, Item, Leitura, Selo, Sessao } from '../types'
 
-export type Leitor = Pick<EngineInterface['fs'], 'read' | 'list' | 'stat'>
+// agora e dormir: o respiro entre uma leitura e outra.
+export type Leitor = Pick<EngineInterface['fs'], 'read' | 'list' | 'stat'> & { agora: () => number | Promise<number>; dormir: (ms: number) => Promise<unknown> }
 
 export const LIMITE_BYTES = 1024 * 1024
 export const LIMITE_ITENS = 200
@@ -65,7 +66,7 @@ const CICLO: Record<string, Ciclo> = {
 }
 
 // Caminho real de leituras\<projeto>; undefined quando ainda não existe; lança quando é recusada.
-const raizDasLeituras = async (fs: Leitor, pasta: string) => {
+export const raizDasLeituras = async (fs: Leitor, pasta: string) => {
   exigirAbsoluto(pasta)
   const info = await fs.stat(pasta, { resolve: true }).catch((e: Error) => {
     if (/ENOENT/.test(e.message)) return undefined
@@ -78,7 +79,7 @@ const raizDasLeituras = async (fs: Leitor, pasta: string) => {
   return real!
 }
 
-const leituraDe = (relatorio: string) => relatorio.replace(/\.md$/i, '.leitura.md')
+export const leituraDe = (relatorio: string) => relatorio.replace(/\.md$/i, '.leitura.md')
 
 // null: arquivo em branco (gravação pela metade), ainda não é uma leitura.
 const lerLeitura = async (fs: Leitor, raiz: string, nome: string) => {
@@ -87,10 +88,12 @@ const lerLeitura = async (fs: Leitor, raiz: string, nome: string) => {
   if (!texto.trim()) return null
   const [situacao = '', assinatura = ''] = texto.split('\n')
   const m = /(\d\d)\/(\d\d)\/(\d{4}) (\d\d:\d\d)/.exec(assinatura)
+  const quem = /^Leitura do ([^·]{1,40}?) ·/.exec(assinatura.normalize('NFC'))?.[1]
   return {
     texto,
     cortado: lido.cortado,
     ciclo: CICLO[/^situação:(.*)$/i.exec(situacao.normalize('NFC'))?.[1]?.trim().toLowerCase() ?? ''] ?? ('fechado ?' as Ciclo),
+    ...(quem && { quem }),
     quando: (m && Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:00-03:00`)) || 0,
   }
 }
@@ -103,6 +106,15 @@ export const abrirLeitura = async (fs: Leitor, pasta: string, relatorio: string)
     if (/ENOENT/.test(e.message)) return null
     throw e
   })
+}
+
+// O prompt que gerou um relatório: mesmo nome, na subpasta prompts; null quando ele não existe.
+export const abrirPrompt = async (fs: Leitor, raiz: string, relatorio: string) => {
+  const lido = await lerArquivo(fs, `${raiz}\\prompts`, relatorio, RELATORIO, LIMITE_LEITURA).catch((e: Error) => {
+    if (/ENOENT/.test(e.message)) return null
+    throw e
+  })
+  return lido && { texto: mascarar(lido.texto.replace(/^\ufeff/, '')), cortado: lido.cortado }
 }
 
 // Parte dos relatórios já limitados a LIMITE_ITENS: leitura sem relatório nunca é aberta.
@@ -122,7 +134,7 @@ export const comLeituras = async (fs: Leitor, pasta: string, itens: Item[], ante
       if (velha?.mtimeMs === mtimeMs) return { ...item, leitura: velha }
       try {
         const lida = await lerLeitura(fs, raiz!, arquivo.name)
-        const leitura: Leitura | null = lida && { mtimeMs, ciclo: lida.ciclo, quando: lida.quando }
+        const leitura: Leitura | null = lida && { mtimeMs, ciclo: lida.ciclo, quando: lida.quando, ...(lida.quem && { quem: lida.quem }) }
         return { ...item, leitura }
       } catch {
         // Pego no meio de uma gravação: vale a anterior e tenta de novo na próxima verificação.
@@ -133,12 +145,13 @@ export const comLeituras = async (fs: Leitor, pasta: string, itens: Item[], ante
 }
 
 export const versaoDe = (texto: string) => {
-  const versao = /(?:^|[^a-z0-9])(v\d+)/i.exec(texto)?.[1]
+  const versao = /(?:^|[^a-z0-9])v(\d+)/i.exec(texto)?.[1]
   if (!versao) return ''
   const parte = /parte[\s_-]*(\d+)/i.exec(texto)?.[1]
   const adendo = /adendos?[\s_-]*(\d*)/i.exec(texto)
   return [
-    versao.toLowerCase(),
+    // "v049" e "v49" são a mesma versão.
+    `v${Number(versao)}`,
     parte && `parte ${Number(parte)}`,
     adendo && `adendo ${adendo[1] ? Number(adendo[1]) : ''}`.trim(),
   ].filter(Boolean).join(' ')

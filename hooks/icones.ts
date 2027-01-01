@@ -95,3 +95,12 @@ const pausa = (vivo: boolean) => {
 }
 export const ENGRENAGEM = par(roda)
 export const PAUSA = par(pausa)
+
+// ---- Setinha dos blocos dos Controles: fechado, ela pisca devagar para mostrar que abre ----
+// Só acende e apaga, sem se mover: por isso vale também com os efeitos do Windows desligados. Quem manda é a chave de animações do painel.
+const pisca = (valores: string[]) => animar('opacity', valores, '2.4s')
+const moldura = (dentro: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">${dentro}</svg>`
+const halo = (cor: string) => `<circle cx="10" cy="10" r="9" fill="${cor}" opacity="0">${pisca(['0', '0.4', '0'])}</circle>`
+export const setaDoBloco = (cor: string, fechado: boolean, anima: boolean) =>
+  moldura(`${fechado && anima ? halo(cor) : ''}<path d="${fechado ? 'M7 4.500L15 10L7 15.500Z' : 'M4.500 7L15.500 7L10 15Z'}" fill="${cor}" stroke="${cor}" stroke-width="1.4" stroke-linejoin="round">${
+    fechado && anima ? pisca(['1', '0.25', '1']) : ''}</path>`)

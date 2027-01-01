@@ -1,6 +1,6 @@
 # relatorios_execucoes: como usar
 
-O YPanel lê esta pasta. Ela pode ficar fora do git: acrescente `/relatorios_execucoes/` ao `.gitignore` do projeto.
+O YPanel lê esta pasta. Quando é ele que a cria, ela já nasce fora do git, por um `.gitignore` dentro dela; o do projeto não é alterado.
 
 ## Pastas
 
@@ -8,6 +8,7 @@ O YPanel lê esta pasta. Ela pode ficar fora do git: acrescente `/relatorios_exe
 - `vNNN.md`: o relatório de cada execução, com o mesmo nome do prompt.
 - `INDEX.md`: uma linha por execução.
 - `leituras\vNNN.leitura.md`: a conferência de cada relatório.
+- `completos\vNNN.md`: a leitura, o relatório e o prompt num arquivo só. O painel monta e refaz; o que for editado nele se perde.
 - `prompts\.estado\`: registros do painel. Não edite.
 
 ## Modelo de prompt
@@ -16,6 +17,7 @@ Grave como `prompts\v2.md`, em UTF-8. A primeira e a última linha precisam ser 
 
 ```
 🟣 OPUS 5 — v2 — 31/12/2026 10:00 — Projeto: NOME DO PROJETO
+Criado por: programa · modelo
 
 OBJETIVO
 O que você quer que seja feito.
@@ -33,8 +35,11 @@ FAZER
 🟣 OPUS 5 — v2 — 31/12/2026 10:00 — Projeto: NOME DO PROJETO
 ```
 
-- A linha começa com `🟣 OPUS 5` ou `🟢 SONNET 5`. É só uma etiqueta: o painel não troca o modelo da conversa.
-- Continuações: `v2_adendo1.md` ou `v2_parte2.md`, com `v2 adendo 1` ou `v2 parte 2` na etiqueta.
+- A linha começa com `🟣 OPUS 5`, `🟢 SONNET 5`, `🟡 HAIKU 5` ou, para o OpenCode executar, `🔵` e o nome do modelo em maiúsculas (ex.: `🔵 DEEPSEEK V4.1 FLASH`). O painel do Claude mostra a azul, mas não a executa. O painel só troca o modelo da conversa no Modo Revezamento, quando a etapa tem um modelo escolhido.
+- `Criado por`, na segunda linha, diz quem escreveu o prompt e aparece no painel. Sem a linha, aparece "não informado".
+- Continuações: `v2_adendo1.md` ou `v2_parte2.md`, com `v2 adendo 1` ou `v2 parte 2` na etiqueta. Com outro nome, como `v2 adendo 1.md`, o painel cria uma cópia com o nome certo. O adendo só executa depois que a versão dele foi enviada ou descartada.
+- Cada prompt novo precisa de um número novo: o painel não executa a mesma versão duas vezes.
+- Prompt inteiro colado no chat, com a etiqueta no início e no fim: o painel o guarda em `prompts`, sem segredos, e o mostra em execução.
 - Limite de 64 KB por prompt.
 
 ## Linha do INDEX.md

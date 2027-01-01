@@ -1,6 +1,6 @@
 {
   "name": "ypanel",
-  "description": "YPanel: painel de prompts e relatórios para o Claude Code",
+  "description": "YPanel: approve, run and review prompts inside Claude Code, VS Code and OpenCode",
   "owner": {
     "name": "renatospbr"
   },

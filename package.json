@@ -1,0 +1,15 @@
+{
+  "name": "ypanel-opencode",
+  "version": "0.64.0",
+  "description": "YPanel para o OpenCode: painel lateral dos relatórios de execução, com execução só depois da sua confirmação",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": ["src", "gui", "videos"],
+  "scripts": {
+    "test": "node --test tests/painel.test.mjs"
+  },
+  "license": "MIT"
+}

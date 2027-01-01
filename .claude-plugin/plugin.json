@@ -1,11 +1,21 @@
 {
   "name": "ypanel-claude-code",
-  "displayName": "YPanel para Claude Code",
-  "version": "0.17.0",
-  "description": "Painel ao lado do chat: prompts esperando a sua decisão, execução em fila, relatórios, conferência e avisos por voz (Windows, em português)",
+  "displayName": "YPanel",
+  "version": "0.64.0",
+  "description": "Side panel for Claude Code, VS Code and OpenCode: approve prompts, run them in order, and track every report until it is reviewed (Windows; Portuguese, English and Spanish)",
   "types": "./types/index.d.ts",
   "author": {
     "name": "renatospbr"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/renatospbr/ypanel-claude-code",
+  "repository": "https://github.com/renatospbr/ypanel-claude-code",
+  "keywords": [
+    "claude-code",
+    "opencode",
+    "vscode",
+    "prompts",
+    "workflow",
+    "windows"
+  ]
 }

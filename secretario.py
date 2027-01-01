@@ -8,17 +8,22 @@ python -B secretario.py --teste              confere as funções
 import json
 import os
 import re
+import sqlite3
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSAO_DOCUMENTO = "1.1"
+VERSAO_DOCUMENTO = "1.2"
 AQUI = Path(__file__).resolve().parent
 # A pasta que contém os projetos: a de cima desta, ou a de YPANEL_RAIZ.
 RAIZ = Path(os.environ.get("YPANEL_RAIZ") or AQUI.parent)
 LEITURAS = AQUI / "leituras"
 CLAUDE = Path.home() / ".claude"
 LOJA = CLAUDE / "plugins" / "store"
+OPENCODE = Path.home() / ".local" / "share" / "opencode" / "opencode.db"
+# O aplicativo cria este arquivo ao abrir e o Windows o apaga ao fechar.
+OPENCODE_ABERTO = Path.home() / "AppData" / "Roaming" / "ai.opencode.desktop" / "lockfile"
 SP = timezone(timedelta(hours=-3))
 LINHA = re.compile(r"^- \*\*(v\d[^*]*)\*\* · (\d\d/\d\d/\d{4} \d\d:\d\d) · (.+?) · \[[^\]]*\]\((v\d[^)/\\]*\.md)\) · (.+)$", re.M)
 SITUACAO = {"busy": "trabalhando", "waiting": "esperando você", "idle": "parada"}
@@ -98,8 +103,42 @@ def sessoes(projeto=None):
     return linhas or ["- nenhuma sessão aberta"]
 
 
+def opencode(projeto=None, banco=OPENCODE):
+    """Última sessão do OpenCode em cada projeto: horários e erro. Nunca lê o texto das conversas nem as credenciais."""
+    if not banco.is_file():
+        return ["- OpenCode não encontrado neste computador"]
+    # Sem o -wal, o modo ro criaria arquivos ao lado do banco; immutable não grava nada.
+    modo = "mode=ro" if Path(f"{banco}-wal").exists() else "immutable=1"
+    linhas = [f"- Aplicativo: {'aberto' if OPENCODE_ABERTO.exists() else 'fechado'}"]
+    vistos = set()
+    try:
+        c = sqlite3.connect(f"{banco.as_uri()}?{modo}", uri=True, timeout=5)
+        try:
+            for id_, pasta, titulo, ocupada, parada, fim in c.execute(
+                    "select id, directory, title, time_busy, time_idle, idle_outcome from session_v2 "
+                    "where parent_id is null and time_archived is null order by time_updated desc"):
+                pasta = Path(pasta or "")
+                if str(pasta.parent).lower() != str(RAIZ).lower() or pasta.name.lower() in vistos:
+                    continue
+                vistos.add(pasta.name.lower())
+                if projeto and pasta.name.lower() != projeto.lower():
+                    continue
+                trabalhando = (ocupada or 0) > (parada or 0)
+                linhas.append(f"- {pasta.name}, \"{titulo or 'sem título'}\": " + (f"trabalhando desde {quando(ocupada)}" if trabalhando else
+                              f"parada desde {quando(parada)}, última tarefa iniciada em {quando(ocupada)}" if ocupada and parada else "sem tarefa registrada"))
+                if fim == "failed" and not trabalhando:
+                    e = c.execute("select json_extract(data, '$.error.message') from session_message "
+                                  "where session_id = ? and type = 'idle' order by seq desc limit 1", (id_,)).fetchone()
+                    linhas.append(f"  - Parou com erro: {' '.join(str(e and e[0] or 'motivo não informado').split())[:200]}")
+        finally:
+            c.close()
+    except (sqlite3.Error, OSError, ValueError) as erro:
+        return [linhas[0], f"- Não deu para ler as sessões do OpenCode ({type(erro).__name__})"]
+    return linhas if len(linhas) > 1 else [*linhas, "- nenhuma sessão " + ("deste projeto" if projeto else "nos projetos")]
+
+
 def preferencias():
-    achados = sorted(LOJA.glob("ypanel-claude-code_*.json"), key=lambda f: -f.stat().st_mtime)
+    achados = sorted(LOJA.glob("ypanel-mod-view-monitor_*.json"), key=lambda f: -f.stat().st_mtime)
     return ler_json(achados[0]) if achados else {}
 
 
@@ -151,7 +190,7 @@ def painel(d, detalhe):
             saida.append("\n### Últimas decisões no painel")
             for h in historico[-5:][::-1]:
                 saida.append(f"- {h.get('versao')}: {h.get('modo')}, {h.get('resultado')}")
-        saida += ["\n### Sessões deste projeto", *sessoes(d.name)]
+        saida += ["\n### Sessões deste projeto", *sessoes(d.name), "\n### OpenCode neste projeto", *opencode(d.name)]
     return saida
 
 
@@ -194,7 +233,7 @@ def responder(args):
     vazios = [d.name for d in todos if d not in ativos]
     p = preferencias()
     ligado = lambda chave, padrao: "ligado" if p.get(chave, padrao) else "desligado"
-    return ["## Sessões abertas agora", *sessoes(), "", *[x for d in ativos for x in [*painel(d, False), ""]],
+    return ["## Sessões abertas agora", *sessoes(), "", "## OpenCode", *opencode(), "", *[x for d in ativos for x in [*painel(d, False), ""]],
             "## Sem relatórios ainda", f"- {', '.join(vazios) or 'nenhum'}", "",
             "## Painel", f"- Confirmar antes de executar: {ligado('confirmarAntes', True)}; fila: {ligado('filaPrompts', False)}; voz: {ligado('voz', True)}"]
 
@@ -205,6 +244,26 @@ def teste():
     assert not LINHA.findall(linha.replace("(v9_adendo1.md)", "(../../.env)"))
     assert mascarar("token=abc123 a@b.com sk-abcdefghijklmnop") == "token=[removido] [e-mail] [removido]"
     assert lista(["a", "b", "c"], 2) == "a, b e mais 1"
+    with tempfile.TemporaryDirectory() as t:
+        banco = Path(t) / "o.db"
+        assert opencode(banco=banco) == ["- OpenCode não encontrado neste computador"]
+        banco.write_text("não é um banco")
+        assert "Não deu para ler" in opencode(banco=banco)[1]
+        banco = Path(t) / "p.db"
+        c = sqlite3.connect(banco)
+        c.execute("create table session_v2 (id, parent_id, directory, title, time_busy, time_idle, idle_outcome, time_archived, time_updated)")
+        c.execute("create table session_message (session_id, type, seq, data)")
+        c.executemany("insert into session_v2 values (?,?,?,?,?,?,?,null,?)", [
+            ("a", None, str(RAIZ / "Loja"), "antiga", 1, 2, "succeeded", 1), ("b", None, str(RAIZ / "Loja"), "nova", 3000, 4000, "failed", 9),
+            ("c", "b", str(RAIZ / "Loja"), "filha", 1, 2, "failed", 10), ("d", None, str(RAIZ / "Blog"), "ativa", 5000, 4000, "failed", 5),
+            ("e", None, str(RAIZ.parent / "fora"), "fora", 1, 2, "failed", 20)])
+        c.execute("""insert into session_message values ('b', 'idle', 1, '{"error":{"message":"limite atingido"}}')""")
+        c.commit()
+        c.close()
+        s = opencode(banco=banco)
+        assert len(s) == 4 and '"nova": parada' in s[1] and s[2] == "  - Parou com erro: limite atingido" and '"ativa": trabalhando' in s[3]
+        assert len(opencode("blog", banco)) == 2 and "nenhuma sessão deste projeto" in opencode("Outro", banco)[1]
+        assert sorted(f.name for f in Path(t).iterdir()) == ["o.db", "p.db"]
     print("ok")
 
 
